@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="library">
+  <header class="topbar">
+    <a class="brand" href="home.html">University Library</a>
+    <div class="account"><span id="account"></span><button id="logout" class="secondary" type="button">Sign out</button></div>
+  </header>
+  <main class="shell" id="dashboard" hidden>
+    <section class="intro">
+      <h1 id="heading">Book a study room</h1>
+      <p id="intro-copy">Choose a one-hour slot between 9 am and 5 pm. You can book one slot per day.</p>
+    </section>
+    <nav class="section-nav" aria-label="Library sections">
+      <button type="button" id="rooms-tab" aria-pressed="true">Study rooms</button>
+      <button type="button" id="books-tab" aria-pressed="false">Books</button>
+    </nav>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <section id="rooms-section">
+      <form class="filters" id="room-filter">
+        <label>Date <input id="date" type="date" required></label>
+        <label id="group-field">Group size <input id="group" type="number" min="1" value="1" required></label>
+        <button type="submit">Refresh</button>
+      </form>
+      <div class="card-grid" id="room-list"></div>
+      <h2 id="booking-heading">My bookings</h2>
+      <div class="records" id="booking-list"></div>
+    </section>
+
+    <section id="books-section" hidden>
+      <label class="search">Search the catalog <input id="search" type="search" placeholder="Title or author"></label>
+      <div class="card-grid" id="book-list"></div>
+      <h2 id="loan-heading">My books</h2>
+      <div class="records" id="loan-list"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <form id="loginForm" class="form-card" novalidate>
+    <h2>Sign in to the library</h2>
+
+    <div class="input-group">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" required />
+      <span class="error" id="loginEmailErr"></span>
+    </div>
+
+    <div class="input-group">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required />
+      <span class="error" id="loginPassErr"></span>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p class="switch"><a href="index.html">Back to the library</a></p>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
+
