@@ -1,17 +1,17 @@
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const email = document.getElementById("loginEmail").value.trim();
+  const username = document.getElementById("loginUsername").value.trim();
   const password = document.getElementById("loginPassword").value; // never trim passwords
 
-  const emailErr = document.getElementById("loginEmailErr");
+  const usernameErr = document.getElementById("loginUsernameErr");
   const passErr = document.getElementById("loginPassErr");
   let valid = true;
 
-  if (!email.includes("@")) {
-    emailErr.innerText = "Invalid email format";
+  if (!username) {
+    usernameErr.innerText = "Username is required";
     valid = false;
-  } else emailErr.innerText = "";
+  } else usernameErr.innerText = "";
 
   if (!password) {
     passErr.innerText = "Password is required";
@@ -21,16 +21,18 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   if (!valid) return;
 
   try {
+    const tabId = crypto.randomUUID();
     const res = await fetch(`${API}/auth/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-Library-Tab": tabId },
       credentials: "include",
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ username, password })
     });
 
     const data = await res.json().catch(() => ({}));
 
     if (res.ok) {
+      sessionStorage.setItem(TAB_SESSION_KEY, tabId);
       window.location.href = "home.html";
     } else {
       passErr.innerText = data.message || "Login failed";

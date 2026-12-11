@@ -10,13 +10,23 @@ let books = [];
 let refreshId = 0;
 
 async function request(path, method = 'GET', body) {
-    const options = { method, credentials: 'same-origin' };
+    const tabId = sessionStorage.getItem(TAB_SESSION_KEY);
+    if (!tabId) {
+        location.replace('login.html');
+        throw new Error('Please sign in first.');
+    }
+    const options = {
+        method,
+        credentials: 'same-origin',
+        headers: { 'X-Library-Tab': tabId }
+    };
     if (body !== undefined) {
-        options.headers = { 'Content-Type': 'application/json' };
+        options.headers['Content-Type'] = 'application/json';
         options.body = JSON.stringify(body);
     }
     const response = await fetch(API + path, options);
     if (response.status === 401) {
+        sessionStorage.removeItem(TAB_SESSION_KEY);
         location.replace('login.html');
         throw new Error('Please sign in again.');
     }
@@ -204,8 +214,7 @@ async function start() {
         byId('account').textContent = user.username;
         byId('date').value = user.today;
         if (user.role === 'admin') {
-            byId('heading').textContent = 'Library staff';
-            byId('intro-copy').textContent = 'Manage room check-ins, book pickups, and returns.';
+            byId('heading').textContent = 'Welcome admin';
             byId('booking-heading').textContent = 'Room bookings';
             byId('loan-heading').textContent = 'Book loans';
             byId('group-field').hidden = true;
@@ -228,6 +237,7 @@ async function start() {
         byId('logout').addEventListener('click', async () => {
             try {
                 await request('/auth/logout', 'POST', {});
+                sessionStorage.removeItem(TAB_SESSION_KEY);
                 location.replace('login.html');
             } catch (error) {
                 setNotice(error.message, true);

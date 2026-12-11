@@ -10,13 +10,12 @@
 </head>
 <body class="library">
   <header class="topbar">
-    <a class="brand" href="home.html">University Library</a>
+    <a class="brand" href="index.html" aria-label="University Library home">University Library</a>
     <div class="account"><span id="account"></span><button id="logout" class="secondary" type="button">Sign out</button></div>
   </header>
   <main class="shell" id="dashboard" hidden>
-    <section class="intro">
-      <h1 id="heading">Book a study room</h1>
-      <p id="intro-copy">Choose a one-hour slot between 9 am and 5 pm. You can book one slot per day.</p>
+    <section class="intro dashboard-welcome">
+      <h1 id="heading">Welcome Student</h1>
     </section>
     <nav class="section-nav" aria-label="Library sections">
       <button type="button" id="rooms-tab" aria-pressed="true">Study rooms</button>
@@ -25,19 +24,29 @@
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
 
     <section id="rooms-section">
-      <form class="filters" id="room-filter">
-        <label>Date <input id="date" type="date" required></label>
-        <label id="group-field">Group size <input id="group" type="number" min="1" value="1" required></label>
-        <button type="submit">Refresh</button>
-      </form>
-      <div class="card-grid" id="room-list"></div>
+      <div class="section-content">
+        <div>
+          <form class="filters" id="room-filter">
+            <label>Date <input id="date" type="date" required></label>
+            <label id="group-field">Group size <input id="group" type="number" min="1" value="1" required></label>
+            <button type="submit">Refresh</button>
+          </form>
+          <div class="card-grid" id="room-list"></div>
+        </div>
+        <img class="section-photo room-photo" src="images/study-room.png" alt="A student working at a table in a study room" width="716" height="428">
+      </div>
       <h2 id="booking-heading">My bookings</h2>
       <div class="records" id="booking-list"></div>
     </section>
 
     <section id="books-section" hidden>
-      <label class="search">Search the catalog <input id="search" type="search" placeholder="Title or author"></label>
-      <div class="card-grid" id="book-list"></div>
+      <div class="section-content">
+        <div>
+          <label class="search">Search the catalog <input id="search" type="search" placeholder="Title or author"></label>
+          <div class="card-grid" id="book-list"></div>
+        </div>
+        <img class="section-photo book-photo" src="images/choosing-a-book.png" alt="A reader choosing a book from a library shelf" width="547" height="365">
+      </div>
       <h2 id="loan-heading">My books</h2>
       <div class="records" id="loan-list"></div>
     </section>
