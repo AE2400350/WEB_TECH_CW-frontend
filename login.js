@@ -21,7 +21,11 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   if (!valid) return;
 
   try {
-    const tabId = crypto.randomUUID();
+    // This ID only selects the tab's cookie. The signed cookie authenticates the user.
+    const tabId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, letter => {
+      const number = Math.floor(Math.random() * 16);
+      return (letter === "x" ? number : (number % 4) + 8).toString(16);
+    });
     const res = await fetch(`${API}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Library-Tab": tabId },
@@ -37,8 +41,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     } else {
       passErr.innerText = data.message || "Login failed";
     }
-  } catch (err) {
-    console.error(err);
+  } catch {
     passErr.innerText = "Could not connect to server. Is the backend running?";
   }
 });
